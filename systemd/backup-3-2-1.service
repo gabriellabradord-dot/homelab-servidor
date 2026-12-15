@@ -1,0 +1,33 @@
+[Unit]
+Description=Homelab 3-2-1 Backup (Restic + Docker + SQLite)
+Documentation=file:///usr/local/bin/backup-3-2-1.sh
+After=network-online.target docker.service local-fs.target
+Wants=network-online.target
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+ExecStart=/usr/local/bin/backup-3-2-1.sh
+
+# Baja prioridad para no competir con Immich/AdGuard/Syncthing
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+# Hardening (sin romper Docker ni el acceso de lectura a /home)
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+RestrictSUIDSGID=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+SystemCallArchitectures=native
+ReadWritePaths=/var/log /var/backups /run
+ReadWritePaths=-/var/lib/backup-3-2-1
+ReadWritePaths=-/mnt/usb
+
+[Install]
+WantedBy=multi-user.target

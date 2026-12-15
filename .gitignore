@@ -1,0 +1,26 @@
+# Secretos, llaves y variables de entorno reales
+.env
+*.env
+!.env.example
+*.pem
+*.key
+*.pass
+
+# Bases de datos, volcados y volúmenes locales de contenedores
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql
+**/vw-data/
+**/workdir/
+**/confdir/
+**/postgres/
+*.log
+*.tar
+*.tar.gz
+
+# Salidas temporales de escáneres locales
+sast-config.yaml
+Fluid-Attacks-Results.csv
+*.sarif

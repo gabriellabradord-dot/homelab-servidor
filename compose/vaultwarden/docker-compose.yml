@@ -1,0 +1,14 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      DOMAIN: "https://familialabrador.<tailnet-id>.ts.net"
+      SIGNUPS_ALLOWED: "false"
+    volumes:
+      - ./vw-data:/data

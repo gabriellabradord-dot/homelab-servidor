@@ -1,0 +1,12 @@
+[Unit]
+Description=Timer diario del backup 3-2-1 (15:00 America/Bogota)
+
+[Timer]
+OnCalendar=*-*-* 15:00:00
+Persistent=true
+RandomizedDelaySec=300
+AccuracySec=1m
+Unit=backup-3-2-1.service
+
+[Install]
+WantedBy=timers.target
