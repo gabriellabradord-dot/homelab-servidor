@@ -6,6 +6,11 @@ Bienvenidos a la documentación oficial de `homelab-familialabrador`.
 
 Este proyecto nació de una búsqueda por darle utilidad a equipos que ya creemos viejos, obsoletos, anticuados, y así demostrar que no dependemos de los mejores equipos, ni de los mejores componentes, para hacer cosas útiles y aprovechables en el día a día.
 
+> [!NOTE]
+> **Página interactiva**
+>
+> Dejo aquí un resumen de la arquitectura de este proyecto, con mucho menos texto, pero más interactivo. Lo invito a que se pase por esta página: <https://gabriellabradord-dot.github.io/homelab-servidor/>. Esta es la página oficial de mi homelab, espero que la disfrute. (Para hacer esta página se utilizó una IA como herramienta, sin embargo está principalmente basada en esta documentación, escrita por mí, y puedo defenderla en cualquier momento.)
+
 El proyecto resuelve los siguientes problemas:
 
 ### 1. Espacio insuficiente en la nube
