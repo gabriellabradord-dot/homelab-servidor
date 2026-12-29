@@ -20,7 +20,7 @@ jobs:
       - name: Run markdownlint-cli2
         uses: DavidAnson/markdownlint-cli2-action@v25
         with:
-          globs: "README.md"
+          globs: "**/*.md"
 
   gitleaks:
     name: Gitleaks Secret Scan
