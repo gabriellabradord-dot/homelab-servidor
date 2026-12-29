@@ -38,7 +38,7 @@ Dado que este servidor está prendido 24/7, ofrece una mayor protección contra 
 
 Un bot de Telegram con menú interactivo (**casa-bot**), creado originalmente en Node.js y migrado a **Python** + **SQLite** dado que se había quedado corto en funciones. El bot corre 24/7 en el servidor y principalmente sirve para organizar el día a día de la casa: llevar control de gastos, listas de compras compartidas, recordatorios de facturas y basura, resumen diario de clima/noticias, y guardar las claves del Wi-Fi (principal e invitados) protegidas por PIN.
 
-> **Nota:** Aunque este bot vive dentro del servidor, por su tamaño y mejoras en Python cuenta con su **propio repositorio dedicado en GitHub**: `https://github.com/gabriellabradord-dot/BOT-TELEGRAM.git`[^9].
+> **Nota:** Aunque este bot vive dentro del servidor, por su tamaño y mejoras en Python cuenta con su **propio repositorio dedicado en GitHub**: `https://github.com/gabriellabradord-dot/BOT-TELEGRAM.git`[^9]. (Actualmente está privado porque se encuentra en desarrollo.)
 
 ### 5. Acceso desde fuera de casa sin exponer el router
 
