@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>homelab-familialabrador · Mapa Visual de Arquitectura</title>
+  <meta name="description" content="Recorrido visual e interactivo del servidor homelab-familialabrador: red privada, contenedores Docker, cifrado 3-2-1 y recuperación ante desastre.">
+
+  <!-- Tipografía editorial limpia inspirada en Myhra + monoespaciada técnica -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS compilado localmente (instantáneo y sin depender de CDN) -->
+  <link rel="stylesheet" href="tailwind.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-alabaster text-ink font-sans antialiased selection:bg-olive selection:text-alabaster">
+
+  <!-- Barra superior minimalista (con navegación móvil desplazable debajo de md) -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-alabaster/90 border-b border-[#E4DDD2]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-8 h-8 shrink-0 rounded-full bg-olive text-alabaster flex items-center justify-center font-serif text-sm font-semibold">hl</span>
+        <span class="font-semibold tracking-tight text-sm sm:text-base truncate">homelab-familialabrador</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm text-muted" aria-label="Secciones principales">
+        <a href="#mapa-red" class="hover:text-ink transition">Red</a>
+        <a href="#servicios" class="hover:text-ink transition">Contenedores</a>
+        <a href="#respaldo" class="hover:text-ink transition">Cifrado 3-2-1</a>
+        <a href="#postmortem" class="hover:text-ink transition">Postmortem</a>
+      </nav>
+
+      <a href="https://github.com/gabriellabradord-dot/homelab-servidor"
+         target="_blank" rel="noopener noreferrer"
+         class="shrink-0 px-3.5 sm:px-4 py-2 rounded-full bg-olive text-alabaster text-xs sm:text-sm font-medium hover:bg-oliveMid transition shadow-sm">
+        Doc oficial ↗
+      </a>
+    </div>
+
+    <!-- Barra rápida de anclas visible solo en móvil (< md) -->
+    <nav class="md:hidden flex items-center gap-2 overflow-x-auto px-5 py-2 border-t border-[#EAE2D6] bg-alabaster/95 text-xs text-muted" aria-label="Navegación móvil">
+      <a href="#mapa-red" class="whitespace-nowrap px-3 py-1 rounded-full bg-sand/80 border border-[#DFD3C3] text-olive font-medium">01 · Red</a>
+      <a href="#servicios" class="whitespace-nowrap px-3 py-1 rounded-full bg-sand/80 border border-[#DFD3C3] text-olive font-medium">02 · Contenedores</a>
+      <a href="#respaldo" class="whitespace-nowrap px-3 py-1 rounded-full bg-sand/80 border border-[#DFD3C3] text-olive font-medium">03 · Cifrado 3-2-1</a>
+      <a href="#postmortem" class="whitespace-nowrap px-3 py-1 rounded-full bg-sand/80 border border-[#DFD3C3] text-olive font-medium">04 · Postmortem</a>
+    </nav>
+  </header>
+
+  <!-- HERO: Corto, respirable y visual -->
+  <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sand border border-[#DFD3C3] text-xs font-medium text-olive">
+          <span class="h-2 w-2 rounded-full bg-sage pulse-ring"></span>
+          Hardware reciclado del 2010 · Linux, Docker &amp; Seguridad
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.3rem] leading-[1.1] tracking-tight text-ink">
+          Un PC olvidado convertido en infraestructura real para la casa.
+        </h1>
+
+        <p class="text-base sm:text-lg text-muted max-w-xl leading-relaxed">
+          Cero puertos abiertos al mundo, nube de fotos, filtro DNS, bóveda de claves y respaldos cifrados que sobrevivieron a un cortocircuito real.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="https://github.com/gabriellabradord-dot/homelab-servidor#documentaci%C3%B3n-oficial-de-homelab-familialabrador"
+             target="_blank" rel="noopener noreferrer"
+             class="px-6 py-3 rounded-full bg-olive text-alabaster text-sm font-medium hover:bg-oliveMid transition shadow-sm">
+            Leer documentación completa ↗
+          </a>
+          <a href="#mapa-red"
+             class="px-5 py-3 rounded-full bg-white border border-[#D8CFC2] text-sm font-medium text-ink hover:border-olive transition">
+            Ver diagramas interactivos ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- Tarjeta visual del equipo físico -->
+      <div class="lg:col-span-5">
+        <div class="relative p-6 sm:p-7 rounded-3xl bg-sand border border-[#E0D4C4] shadow-sm space-y-5">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-muted font-medium">Equipo físico</p>
+              <h2 class="font-serif text-2xl text-ink mt-0.5">Dell Inspiron 580s</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-alabaster border border-[#D8CFC2] font-mono text-xs text-olive">BIOS 2010</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-alabaster border border-[#E4DDD2] float-slow">
+              <p class="text-xs text-muted">Procesador</p>
+              <p class="font-mono text-sm font-semibold mt-0.5">Core i3-530</p>
+              <p class="text-[11px] text-muted">2 núcleos · 4 hilos</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-alabaster border border-[#E4DDD2] float-slow-delay">
+              <p class="text-xs text-muted">Memoria</p>
+              <p class="font-mono text-sm font-semibold mt-0.5">7.1 GiB RAM</p>
+              <p class="text-[11px] text-muted">+ 4.0 GiB swap</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-alabaster border border-[#E4DDD2]">
+              <p class="text-xs text-muted">Sistema base</p>
+              <p class="font-mono text-sm font-semibold mt-0.5">Ubuntu 26.04</p>
+              <p class="text-[11px] text-muted">Kernel 7.0 · chrony</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-alabaster border border-[#E4DDD2]">
+              <p class="text-xs text-muted">Estabilidad</p>
+              <p class="font-mono text-sm font-semibold text-sage mt-0.5">17 días uptime</p>
+              <p class="text-[11px] text-muted">0 puertos expuestos</p>
+            </div>
+          </div>
+
+          <a href="https://github.com/gabriellabradord-dot/homelab-servidor#resumen"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-1.5 text-xs font-semibold text-olive hover:text-sage transition">
+            Ver especificaciones completas en GitHub ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01. DIAGRAMA INTERACTIVO DE RED Y PERÍMETRO -->
+  <section id="mapa-red" class="py-16 sm:py-20 bg-sand/75 border-y border-[#E3D8C8]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-6 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-sage font-semibold">01 · Topología interactiva</span>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">Perímetro de red y flujo de tráfico</h2>
+          <p class="text-sm text-muted mt-1">Simula un escenario arriba o toca cualquier nodo del diagrama.</p>
+        </div>
+
+        <!-- Botones simuladores de tráfico -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-sim="remote" class="sim-btn">🔐 Acceso remoto</button>
+          <button type="button" data-sim="lan" class="sim-btn">🏠 Red de casa</button>
+          <button type="button" data-sim="intruder" class="sim-btn">🚫 Intruso externo</button>
+        </div>
+      </div>
+
+      <div>
+        <p id="sim-caption" class="text-xs sm:text-sm font-medium text-olive bg-alabaster px-4 py-2.5 rounded-xl border border-[#DDD2C4] inline-block"></p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Lienzo visual con líneas SVG calculadas al píxel + nodos clicables -->
+        <div id="net-canvas" class="lg:col-span-8 relative p-5 sm:p-7 rounded-3xl bg-alabaster border border-[#DDD2C4] overflow-hidden">
+          <svg id="net-svg" class="hidden sm:block absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true">
+            <path id="edge-wan-ts" class="net-edge" />
+            <path id="edge-wan-ufw" class="net-edge" />
+            <path id="edge-ts-ufw" class="net-edge" />
+            <path id="edge-ufw-adguard" class="net-edge" />
+            <path id="edge-ufw-immich" class="net-edge" />
+            <path id="edge-ufw-loop" class="net-edge" />
+          </svg>
+
+          <div class="relative z-10 grid sm:grid-cols-3 gap-5 sm:gap-8 items-center min-h-[300px]">
+            <!-- Columna 1: Exterior -->
+            <div class="space-y-4">
+              <button type="button" data-node="wan" class="net-node w-full text-left p-4 rounded-2xl bg-white border border-[#DED5C8]">
+                <div class="flex items-center justify-between">
+                  <span class="text-xl">🌍</span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#FCECE8] text-terracotta font-medium">0 puertos</span>
+                </div>
+                <p class="font-semibold text-sm mt-2">Internet &amp; Módem</p>
+                <p class="text-xs text-muted">Puerta WAN cerrada</p>
+              </button>
+            </div>
+
+            <!-- Columna 2: Túnel y Firewall -->
+            <div class="space-y-5">
+              <button type="button" data-node="tailscale" class="net-node w-full text-left p-4 rounded-2xl bg-white border border-[#DED5C8]">
+                <div class="flex items-center justify-between">
+                  <span class="text-xl">🔐</span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-mist text-[#3B6E8C] font-medium">WireGuard</span>
+                </div>
+                <p class="font-semibold text-sm mt-2">Tailscale</p>
+                <p class="text-xs text-muted">100.x.x.x/32 · :443</p>
+              </button>
+
+              <button type="button" data-node="ufw" class="net-node w-full text-left p-4 rounded-2xl bg-white border border-[#DED5C8]">
+                <div class="flex items-center justify-between">
+                  <span class="text-xl">🛡️</span>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#E3F2EC] text-sage font-medium">Activo</span>
+                </div>
+                <p class="font-semibold text-sm mt-2">Firewall UFW + SSH</p>
+                <p class="text-xs text-muted">Solo LAN y llave pública</p>
+              </button>
+            </div>
+
+            <!-- Columna 3: Zonas internas -->
+            <div class="space-y-3.5">
+              <button type="button" data-node="adguard" class="net-node w-full text-left p-3.5 rounded-2xl bg-white border border-[#DED5C8]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-xs">📡 AdGuard Home</span>
+                  <span class="font-mono text-[10px] text-muted">:53 · :67</span>
+                </div>
+                <p class="text-[11px] text-muted mt-1">IP fija 192.168.1.193</p>
+              </button>
+
+              <button type="button" data-node="immich" class="net-node w-full text-left p-3.5 rounded-2xl bg-white border border-[#DED5C8]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-xs">🖼️ Red Immich</span>
+                  <span class="font-mono text-[10px] text-muted">:2283</span>
+                </div>
+                <p class="text-[11px] text-muted mt-1">Bridge 172.19.0.1/16</p>
+              </button>
+
+              <button type="button" data-node="loopback" class="net-node w-full text-left p-3.5 rounded-2xl bg-white border border-[#DED5C8]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-semibold text-xs">🔑 Loopback local</span>
+                  <span class="font-mono text-[10px] text-muted">127.0.0.1</span>
+                </div>
+                <p class="text-[11px] text-muted mt-1">Vaultwarden :8080 + chrony</p>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta inspectora del nodo seleccionado -->
+        <aside id="net-inspector" class="lg:col-span-4 p-6 rounded-3xl bg-white border border-[#DDD2C4] flex flex-col justify-between gap-5 shadow-sm">
+          <div class="space-y-3">
+            <span id="net-badge" class="inline-block text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-sand text-olive"></span>
+            <h3 id="net-title" class="font-serif text-2xl text-ink"></h3>
+            <p id="net-summary" class="text-sm text-muted leading-relaxed"></p>
+            <div id="net-ports" class="flex flex-wrap gap-1.5 pt-1"></div>
+          </div>
+
+          <div class="pt-4 border-t border-[#EFE8DD] space-y-2.5">
+            <a id="net-doc-link" href="https://github.com/gabriellabradord-dot/homelab-servidor#1-red-y-per%C3%ADmetros"
+               target="_blank" rel="noopener noreferrer"
+               class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-olive text-alabaster text-xs font-medium hover:bg-oliveMid transition">
+              <span id="net-doc-label">Ver en doc oficial</span> ↗
+            </a>
+            <a href="https://github.com/gabriellabradord-dot/homelab-servidor#puertos-en-escucha-y-exposici%C3%B3n-real"
+               target="_blank" rel="noopener noreferrer"
+               class="block text-center text-xs text-muted hover:text-ink transition">
+              Tabla completa de los 9 puertos en GitHub ↗
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. EXPLORADOR VISUAL DE CONTENEDORES Y SERVICIOS -->
+  <section id="servicios" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 reveal">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-sage font-semibold">02 · Qué vivía adentro</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-ink mt-1">Seis contenedores y un bot en Python</h2>
+      </div>
+      <a href="https://github.com/gabriellabradord-dot/homelab-servidor#2-contenedores-docker"
+         target="_blank" rel="noopener noreferrer"
+         class="text-xs sm:text-sm font-semibold text-olive hover:text-sage transition">
+        Ir a Contenedores Docker en la doc ↗
+      </a>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Selector izquierdo -->
+      <div class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-3">
+        <button type="button" data-srv="immich" class="srv-tab">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-sm">🖼️ Immich</span>
+            <span class="font-mono text-[11px] text-muted">4 contenedores</span>
+          </div>
+          <p class="text-xs text-muted mt-1">Fotos y videos superando los 15 GB por persona.</p>
+        </button>
+
+        <button type="button" data-srv="adguard" class="srv-tab">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-sm">📡 AdGuard Home</span>
+            <span class="font-mono text-[11px] text-muted">DNS · DHCP</span>
+          </div>
+          <p class="text-xs text-muted mt-1">Escudo contra anuncios maliciosos en la red.</p>
+        </button>
+
+        <button type="button" data-srv="vaultwarden" class="srv-tab">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-sm">🔑 Vaultwarden</span>
+            <span class="font-mono text-[11px] text-muted">127.0.0.1</span>
+          </div>
+          <p class="text-xs text-muted mt-1">Gestor privado de contraseñas bajo HTTPS.</p>
+        </button>
+
+        <button type="button" data-srv="bot" class="srv-tab">
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-sm">🤖 casa-bot</span>
+            <span class="font-mono text-[11px] text-muted">Python + SQLite</span>
+          </div>
+          <p class="text-xs text-muted mt-1">Bot 24/7 de gastos, compras y recordatorios.</p>
+        </button>
+      </div>
+
+      <!-- Diagrama dinámico del servicio activo -->
+      <div id="srv-stage" class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-white border border-[#E2D9CC] shadow-sm space-y-5">
+        <div>
+          <span id="srv-tag" class="font-mono text-xs text-sage font-medium"></span>
+          <h3 id="srv-title" class="font-serif text-2xl sm:text-3xl text-ink mt-1"></h3>
+          <p id="srv-short" class="text-sm text-muted mt-1"></p>
+        </div>
+
+        <!-- Flujo visual Entrada → Piezas → Almacenamiento -->
+        <div class="space-y-3">
+          <div class="px-4 py-2.5 rounded-2xl bg-sand/70 border border-[#E0D4C4] flex items-center justify-between text-xs">
+            <span class="uppercase tracking-wider text-muted font-mono text-[10px]">Entrada de red</span>
+            <span id="srv-entry" class="font-mono font-semibold text-olive"></span>
+          </div>
+
+          <div class="text-center text-muted text-xs">↓</div>
+
+          <div id="srv-nodes-grid" class="grid sm:grid-cols-2 gap-3"></div>
+
+          <div class="text-center text-muted text-xs">↓</div>
+
+          <div class="px-4 py-3 rounded-2xl bg-mist/70 border border-[#D5E0E3] flex items-center justify-between gap-2 flex-wrap text-xs">
+            <span class="uppercase tracking-wider text-[#4C626B] font-mono text-[10px]">Persistencia</span>
+            <span id="srv-storage" class="font-medium text-[#27383F]"></span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a id="srv-doc-link" href="#" target="_blank" rel="noopener noreferrer"
+             class="px-5 py-2.5 rounded-full bg-olive text-alabaster text-xs font-medium hover:bg-oliveMid transition">
+            Leer en la doc oficial ↗
+          </a>
+          <a id="srv-code-link" href="#" target="_blank" rel="noopener noreferrer"
+             class="px-4 py-2.5 rounded-full bg-alabaster border border-[#D8CFC2] text-xs font-mono text-ink hover:border-olive transition">
+            📄 <span id="srv-code-label">compose</span> ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. PIPELINE ANIMADO DEL RESPALDO CIFRADO 3-2-1 (Banda verde oliva estilo Myhra) -->
+  <section id="respaldo" class="py-16 sm:py-24 bg-olive text-alabaster">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-8 reveal">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-[#A7D7C5]">03 · Flujo interactivo</span>
+          <h2 class="font-serif text-3xl sm:text-4xl mt-1">Respaldo cifrado diario a las 3:00 PM</h2>
+          <p class="text-sm text-[#C8D3C8] mt-1">Toca cualquier etapa o anima el viaje desde el servidor hasta Google Drive.</p>
+        </div>
+
+        <button id="pipe-play-btn" type="button"
+                class="self-start md:self-auto px-5 py-2.5 rounded-full bg-[#A7D7C5] text-olive text-xs sm:text-sm font-semibold hover:bg-[#bce5d5] transition">
+          ▶ Simular respaldo 3:00 PM
+        </button>
+      </div>
+
+      <!-- Barra de progreso visual -->
+      <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+        <div id="pipe-progress" class="h-full bg-[#A7D7C5] transition-all duration-500" style="width: 20%"></div>
+      </div>
+
+      <!-- 5 nodos del pipeline -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <button type="button" class="pipe-step text-left p-4 rounded-2xl border border-white/15 bg-white/5">
+          <span class="pipe-badge inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-[#A7D7C5]">Paso 1</span>
+          <p class="font-semibold text-sm mt-2.5">⏰ Jaula systemd</p>
+          <p class="pipe-muted text-xs text-[#C8D3C8] mt-1">/home solo lectura</p>
+        </button>
+
+        <button type="button" class="pipe-step text-left p-4 rounded-2xl border border-white/15 bg-white/5">
+          <span class="pipe-badge inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-[#A7D7C5]">Paso 2</span>
+          <p class="font-semibold text-sm mt-2.5">🗄️ Volcado limpio</p>
+          <p class="pipe-muted text-xs text-[#C8D3C8] mt-1">pg_dump y SQLite</p>
+        </button>
+
+        <button type="button" class="pipe-step text-left p-4 rounded-2xl border border-white/15 bg-white/5">
+          <span class="pipe-badge inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-[#A7D7C5]">Paso 3</span>
+          <p class="font-semibold text-sm mt-2.5">🧩 Troceo + SHA-256</p>
+          <p class="pipe-muted text-xs text-[#C8D3C8] mt-1">Trozos únicos e IDs</p>
+        </button>
+
+        <button type="button" class="pipe-step text-left p-4 rounded-2xl border border-white/15 bg-white/5">
+          <span class="pipe-badge inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-[#A7D7C5]">Paso 4</span>
+          <p class="font-semibold text-sm mt-2.5">🔒 AES-256 + Poly1305</p>
+          <p class="pipe-muted text-xs text-[#C8D3C8] mt-1">Cifrado y sello</p>
+        </button>
+
+        <button type="button" class="pipe-step text-left p-4 rounded-2xl border border-white/15 bg-white/5">
+          <span class="pipe-badge inline-block font-mono text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-[#A7D7C5]">Paso 5</span>
+          <p class="font-semibold text-sm mt-2.5">☁️ rclone → Drive</p>
+          <p class="pipe-muted text-xs text-[#C8D3C8] mt-1">Solo drive.file</p>
+        </button>
+      </div>
+
+      <!-- Visor compacto de la etapa seleccionada -->
+      <div id="pipe-detail" class="p-6 rounded-3xl bg-white/10 border border-white/15 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5">
+          <span id="pipe-step-tag" class="font-mono text-xs text-[#A7D7C5]"></span>
+          <h3 id="pipe-title" class="font-serif text-2xl"></h3>
+          <p id="pipe-transform" class="font-mono text-xs text-[#F3ECE1] bg-black/25 px-3 py-1.5 rounded-lg inline-block break-words max-w-full"></p>
+          <p id="pipe-desc" class="text-sm text-[#D6E0D6] max-w-2xl pt-1"></p>
+        </div>
+
+        <a id="pipe-link" href="https://github.com/gabriellabradord-dot/homelab-servidor#3-automatizaci%C3%B3n-y-protecci%C3%B3n-del-respaldo-systemd"
+           target="_blank" rel="noopener noreferrer"
+           class="shrink-0 px-5 py-3 rounded-full bg-alabaster text-olive text-xs font-semibold hover:bg-sand transition">
+          Ver sección en GitHub ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. POSTMORTEM REAL Y RADAR VISUAL DE AUDITORÍA -->
+  <section id="postmortem" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24 space-y-16 reveal">
+
+    <!-- Bloque A: S.M.A.R.T. + Recuperación en 4 clics -->
+    <div class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 p-6 rounded-3xl bg-[#FCECE8]/75 border border-[#F2CFC6] space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase tracking-wider text-terracotta font-semibold">Diagnóstico S.M.A.R.T.</span>
+          <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-white text-terracotta border border-[#F2CFC6]">Seagate 500 GB</span>
+        </div>
+        <h3 class="font-serif text-2xl text-ink">El disco avisó; un corto quemó la fuente.</h3>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-2xl bg-white border border-[#F2CFC6]">
+            <p class="font-mono text-xl font-bold text-ink">43.919 h</p>
+            <p class="text-[11px] text-muted">~5 años encendido</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white border border-[#F2CFC6]">
+            <p class="font-mono text-xl font-bold text-terracotta">1.518</p>
+            <p class="text-[11px] text-muted">Errores lectura (ID 187)</p>
+          </div>
+        </div>
+
+        <!-- Comparación visual Salud HDD vs Integridad Restic -->
+        <div class="space-y-2 pt-1 text-xs">
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-[#6E473B]">Salud física atributo 187</span>
+              <span class="font-mono font-semibold text-terracotta">001 / 100</span>
+            </div>
+            <div class="h-2 rounded-full bg-white overflow-hidden border border-[#F2CFC6]">
+              <div class="h-full bg-terracotta" style="width: 4%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-[#265743]">Integridad respaldo en Drive</span>
+              <span class="font-mono font-semibold text-sage">100 % · 0 errores</span>
+            </div>
+            <div class="h-2 rounded-full bg-white overflow-hidden border border-[#CBE4D8]">
+              <div class="h-full bg-sage" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://github.com/gabriellabradord-dot/homelab-servidor#4-recuperaci%C3%B3n-del-servidor-postmortem"
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1 text-xs font-semibold text-terracotta hover:underline pt-1">
+          Ver tabla S.M.A.R.T. completa en GitHub ↗
+        </a>
+      </div>
+
+      <!-- Stepper interactivo de los 4 pasos de recuperación -->
+      <div class="lg:col-span-7 space-y-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-sage font-semibold">04 · Disaster Recovery real</span>
+          <h2 class="font-serif text-3xl text-ink mt-1">Recuperación paso a paso tras el apagón</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="dr-btn">1 · rclone</button>
+          <button type="button" class="dr-btn">2 · llave papel</button>
+          <button type="button" class="dr-btn">3 · restic check</button>
+          <button type="button" class="dr-btn">4 · restore</button>
+        </div>
+
+        <div id="dr-card" class="p-6 rounded-3xl bg-white border border-[#E2D9CC] shadow-sm space-y-3">
+          <h3 id="dr-title" class="font-serif text-xl text-ink"></h3>
+          <p id="dr-cmd" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-sand text-olive inline-block break-words max-w-full"></p>
+          <p id="dr-text" class="text-sm text-muted"></p>
+          <div class="pt-1">
+            <a id="dr-link" href="#" target="_blank" rel="noopener noreferrer"
+               class="text-xs font-semibold text-olive hover:text-sage transition">
+              Leer este paso en el postmortem oficial ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bloque B: Los 9 hallazgos postmortem filtrables y súper cortos -->
+    <div class="space-y-6 pt-6 border-t border-[#E6DED2]">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-terracotta font-semibold">05 · Auditoría honesta</span>
+          <h2 class="font-serif text-3xl text-ink mt-1">9 mejoras detectadas para la v2.0</h2>
+          <p class="text-sm text-muted mt-1">Mapeadas contra OWASP, MITRE CWE, CIS Docker y WEK. Filtra por capa o abre la tabla completa.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-filter="todos" class="audit-filter">Todos (9)</button>
+          <button type="button" data-filter="red" class="audit-filter">Red y DNS (4)</button>
+          <button type="button" data-filter="docker" class="audit-filter">Docker (3)</button>
+          <button type="button" data-filter="sistema" class="audit-filter">Sistema (2)</button>
+        </div>
+      </div>
+
+      <div id="audit-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL Y CRÉDITOS -->
+  <footer class="bg-sand border-t border-[#DFD3C3]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-1.5">
+        <h2 class="font-serif text-2xl sm:text-3xl text-ink">Toda la profundidad técnica vive en el repositorio.</h2>
+        <p class="text-sm text-muted">Configuraciones reales sanitizadas, tablas completas y 16 referencias.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://github.com/gabriellabradord-dot/homelab-servidor"
+           target="_blank" rel="noopener noreferrer"
+           class="px-6 py-3 rounded-full bg-olive text-alabaster text-sm font-medium hover:bg-oliveMid transition shadow-sm">
+          Ir a homelab-servidor en GitHub ↗
+        </a>
+        <a href="https://github.com/gabriellabradord-dot"
+           target="_blank" rel="noopener noreferrer"
+           class="px-5 py-3 rounded-full bg-alabaster border border-[#D4C8B8] text-sm font-medium text-ink hover:border-olive transition">
+          Perfil de Gabriel ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="border-t border-[#E2D6C5] py-4 px-5 sm:px-8 text-center text-xs text-muted">
+      Arquitectura, operación real y documentación escrita por <strong class="text-ink">Gabriel Labrador</strong> · Mapa visual interactivo (HTML, Tailwind CSS y JS) asistido por IA que redirige a su documentación oficial.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

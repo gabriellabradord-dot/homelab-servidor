@@ -1,0 +1,210 @@
+/* ==========================================================================
+   homelab-familialabrador · Estilos de animaciones y diagramas interactivos
+   Complementa Tailwind CSS compilado con estética cálida inspirada en Myhra.
+   ========================================================================== */
+
+:root {
+  --alabaster: #faf7f2;
+  --sand: #f1e7db;
+  --mist: #e7eef0;
+  --olive: #2f3a2f;
+  --olive-mid: #3f4f3f;
+  --sage: #2d7a5e;
+  --terracotta: #c95d42;
+  --nordic: #3b6e8c;
+  --ink: #1e241e;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--alabaster);
+  color: var(--ink);
+}
+
+/* Aparición suave al hacer scroll */
+.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-ready .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Flotación orgánica sutil */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+
+.float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.float-slow-delay {
+  animation: floatSlow 7s ease-in-out 1.4s infinite;
+}
+
+/* Líneas animadas de tráfico en el diagrama SVG de red */
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -44;
+  }
+}
+
+.net-edge {
+  stroke: #cfc7b9;
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  transition: stroke 0.3s ease, stroke-width 0.3s ease, opacity 0.3s ease;
+}
+
+.net-edge.is-active {
+  stroke: #2d7a5e;
+  stroke-width: 3.4;
+  stroke-dasharray: 8 6;
+  animation: dashFlow 0.95s linear infinite;
+}
+
+.net-edge.is-blocked {
+  stroke: #c95d42;
+  stroke-width: 3.4;
+  stroke-dasharray: 6 6;
+  animation: dashFlow 0.75s linear infinite;
+}
+
+.net-edge.is-dimmed {
+  opacity: 0.28;
+}
+
+/* Nodos interactivos del mapa de red */
+.net-node {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.22s ease,
+              border-color 0.22s ease,
+              background-color 0.22s ease;
+  cursor: pointer;
+}
+
+.net-node:hover {
+  transform: translateY(-2px);
+  border-color: #8b988b;
+}
+
+.net-node.is-selected {
+  border-color: #2f3a2f !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 14px 28px -12px rgba(47, 58, 47, 0.22),
+              0 0 0 3px rgba(45, 122, 94, 0.18);
+  transform: translateY(-2px);
+}
+
+.net-node.is-blocked-node {
+  border-color: #c95d42 !important;
+  box-shadow: 0 14px 28px -12px rgba(201, 93, 66, 0.26),
+              0 0 0 3px rgba(201, 93, 66, 0.2);
+}
+
+/* Pulso indicador vivo */
+@keyframes softPulse {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.3); opacity: 0; }
+}
+
+.pulse-ring {
+  position: relative;
+  display: inline-block;
+}
+
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 1.5px solid #2d7a5e;
+  animation: softPulse 2s ease-out infinite;
+}
+
+/* Transición suave al cambiar diagramas dinámicos */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage-fade {
+  animation: fadeSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Pasos del pipeline 3-2-1 */
+.pipe-step {
+  transition: transform 0.24s ease, background-color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.pipe-step:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.pipe-step.is-current {
+  background-color: #faf7f2 !important;
+  color: #1e241e !important;
+  border-color: #a7d7c5 !important;
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.38);
+}
+
+.pipe-step.is-current .pipe-muted {
+  color: #556255 !important;
+}
+
+.pipe-step.is-current .pipe-badge {
+  background-color: #2f3a2f !important;
+  color: #faf7f2 !important;
+}
+
+/* Margen de anclas bajo el header fijo */
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+@media (max-width: 767px) {
+  section[id] {
+    scroll-margin-top: 7rem;
+  }
+}
+
+@media print {
+  .js-ready .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Tarjetas generales con elevación orgánica */
+.card-lift {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s ease,
+              border-color 0.24s ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px -18px rgba(30, 36, 30, 0.14);
+}
